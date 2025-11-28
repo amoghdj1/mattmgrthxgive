@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcus | Team Resources</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-bg: #0E1925;
+            --page-bg: #F4F5F7;
+            --white: #FFFFFF;
+            --text-dark: #2a2a2a;
+            --marcus-blue: #006FCF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--page-bg); color: var(--text-dark); }
+
+        header { background-color: var(--navy-bg); color: white; padding: 0 40px; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; height: 70px; max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.5px; }
+        .logo span { font-weight: 300; font-size: 0.8rem; display: block; line-height: 0.8; opacity: 0.8; margin-top: 2px;}
+        .nav-links { display: flex; gap: 30px; font-size: 0.9rem; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: white; opacity: 0.8; transition: opacity 0.2s; }
+        .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        h1 { margin-bottom: 30px; font-weight: 400; color: var(--navy-bg); }
+
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        
+        .team-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); cursor: pointer; transition: transform 0.2s; }
+        .team-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        .card-header { background: var(--navy-bg); color: white; padding: 20px; font-weight: 600; }
+        .card-body { padding: 20px; }
+        
+        .name-list { list-style: none; font-size: 0.9rem; color: #555; margin-bottom: 15px; }
+        .name-list li { margin-bottom: 5px; padding-bottom: 5px; border-bottom: 1px solid #eee; }
+        
+        .rhyme-box {
+            background: #E3FCEF; color: #006644; padding: 15px; border-radius: 4px;
+            font-style: italic; font-size: 0.9rem; display: none; margin-top: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-nav">
+            <div class="logo">Marcus:<span>by Goldman Sachs</span></div>
+            <div class="nav-links">
+                <a href="gratitude.html">Gratitude</a>
+                <a href="memories.html">Memories</a>
+                <a href="future_plans.html">Future Plans</a>
+                <a href="resources.html" class="active">Resources</a>
+            </div>
+            <div>My Account</div>
+        </header>
+
+    <div class="container">
+        <h1>Team Beneficiaries</h1>
+        <p style="margin-bottom: 20px; color: #666;">Click a group to reveal the appreciation.</p>
+
+        <div class="team-grid">
+            
+            <!-- MD -->
+            <div class="team-card" onclick="showRhyme(this)">
+                <div class="card-header">The Managing Director</div>
+                <div class="card-body">
+                    <ul class="name-list"><li>Vikram Parekh (MD)</li></ul>
+                    <div class="rhyme-box">
+                        "With vision clear and leadership grand,<br>
+                        Vikram guides the ship to the promised land."
+                    </div>
+                </div>
+            </div>
+
+            <!-- VPs Group 1 -->
+            <div class="team-card" onclick="showRhyme(this)">
+                <div class="card-header">Leadership (VP Core)</div>
+                <div class="card-body">
+                    <ul class="name-list">
+                        <li>Varun Nair</li><li>Ojusve Kapoor</li><li>Bethsy Pinedo</li><li>Jen Bae</li>
+                    </ul>
+                    <div class="rhyme-box">
+                        "Varun, Ojusve, Bethsy, and Jen,<br>
+                        Leading the charge again and again."
+                    </div>
+                </div>
+            </div>
+
+            <!-- VPs Group 2 -->
+            <div class="team-card" onclick="showRhyme(this)">
+                <div class="card-header">Leadership (VP Strategy)</div>
+                <div class="card-body">
+                    <ul class="name-list">
+                        <li>Aditya Gaikar</li><li>Arun Handa</li><li>Natalie Dolitsky</li><li>Maria Vega</li><li>Poornima Balram</li>
+                    </ul>
+                    <div class="rhyme-box">
+                        "Strategies sharp and plans so tight,<br>
+                        This VP crew is a shining light."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysts -->
+            <div class="team-card" onclick="showRhyme(this)">
+                <div class="card-header">The Analyst Squad</div>
+                <div class="card-body">
+                    <ul class="name-list">
+                        <li>Tim Pao (Sr. Analyst)</li><li>Yesha Limbachia</li><li>Varun Chitturi</li>
+                    </ul>
+                    <div class="rhyme-box">
+                        "Crunching the numbers, ensuring the flow,<br>
+                        The Analyst team helps the product grow."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Associates -->
+            <div class="team-card" onclick="showRhyme(this)">
+                <div class="card-header">The Associates</div>
+                <div class="card-body">
+                    <ul class="name-list">
+                        <li>Anusha Rangashamaiah</li><li>Jaideep Sant</li><li>Aprajeeta Sinha</li><li>Brandon Ko</li><li>Prabhav Tyagi</li>
+                    </ul>
+                    <div class="rhyme-box">
+                        "Bridging the gap with skill and grace,<br>
+                        Keeping us winning in the marketplace."
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showRhyme(card) {
+            const box = card.querySelector('.rhyme-box');
+            // Toggle
+            if (box.style.display === 'block') {
+                box.style.display = 'none';
+            } else {
+                box.style.display = 'block';
+                // Audio pop
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.1);
+            }
+        }
+    </script>
+</body>
+</html>

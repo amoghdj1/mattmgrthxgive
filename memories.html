@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcus | Memories History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-bg: #0E1925;
+            --page-bg: #F4F5F7;
+            --white: #FFFFFF;
+            --text-dark: #2a2a2a;
+            --text-sub: #595959;
+            --marcus-blue: #006FCF;
+            --marcus-green: #00875A;
+            --border-color: #E6E6E6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--page-bg); color: var(--text-dark); }
+
+        header { background-color: var(--navy-bg); color: white; padding: 0 40px; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; height: 70px; max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.5px; }
+        .logo span { font-weight: 300; font-size: 0.8rem; display: block; line-height: 0.8; opacity: 0.8; margin-top: 2px;}
+        .nav-links { display: flex; gap: 30px; font-size: 0.9rem; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: white; opacity: 0.8; transition: opacity 0.2s; }
+        .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; }
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        
+        .transaction-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .transaction-header h1 { font-size: 1.5rem; font-weight: 400; }
+        
+        .table-card { background: white; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); overflow: hidden; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 20px; background: #fafafa; border-bottom: 1px solid var(--border-color); color: var(--text-sub); font-size: 0.85rem; font-weight: 500; text-transform: uppercase; }
+        td { padding: 20px; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; color: var(--text-dark); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f4f8ff; cursor: default; }
+
+        .date-col { width: 20%; color: var(--text-sub); }
+        .desc-col { width: 50%; font-weight: 500; }
+        .status-col { width: 15%; }
+        .amount-col { width: 15%; text-align: right; color: var(--marcus-green); font-weight: 600; }
+
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+        .badge-cleared { background: #E3FCEF; color: #006644; }
+        .badge-pending { background: #FFFAE6; color: #FF8B00; }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-nav">
+            <div class="logo">Marcus:<span>by Goldman Sachs</span></div>
+            <div class="nav-links">
+                <a href="gratitude.html">Gratitude</a>
+                <a href="memories.html" class="active">Memories</a>
+                <a href="future_plans.html">Future Plans</a>
+                <a href="resources.html">Resources</a>
+            </div>
+            <div>My Account</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="transaction-header">
+            <h1>Interaction History</h1>
+            <button style="padding: 10px 20px; border: 1px solid #ccc; background: white; border-radius: 4px; cursor: pointer;">Download PDF</button>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody id="tx-body">
+                    <!-- Javascript will populate this -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const history = [
+            { date: "Sept 2, 2025", desc: "First Day at Goldman Sachs", status: "Cleared", amount: "+ Start" },
+            { date: "Aug 22, 2025", desc: "Coffee Chat 2: Pre-joining Sync", status: "Cleared", amount: "+ Connection" },
+            { date: "Aug 6, 2025", desc: "Coffee Chat 1: Initial Meet", status: "Cleared", amount: "+ Insight" },
+            { date: "Jul 29, 2025", desc: "Call 1 w/ Matthew (Post-Offer)", status: "Cleared", amount: "+ Alignment" },
+            { date: "Jul 11, 2025", desc: "Interview: M. Parmett, V. Nair, O. Kapoor", status: "Cleared", amount: "+ Assessment" },
+            { date: "Jun 27, 2025", desc: "Take Home Case Study Assigned", status: "Cleared", amount: "+ Effort" },
+            { date: "Jun 23, 2025", desc: "Initial Interview Round", status: "Cleared", amount: "+ Opportunity" },
+        ];
+
+        const tbody = document.getElementById('tx-body');
+        
+        // Add "Future" row
+        const futureRow = `
+            <tr style="background-color: #fcfcfc;">
+                <td class="date-col">Future</td>
+                <td class="desc-col">To Be Continued... (Promotions, Lunches, Success)</td>
+                <td class="status-col"><span class="badge badge-pending">Pending</span></td>
+                <td class="amount-col">High Yield</td>
+            </tr>
+        `;
+
+        let rows = history.map(item => `
+            <tr>
+                <td class="date-col">${item.date}</td>
+                <td class="desc-col">${item.desc}</td>
+                <td class="status-col"><span class="badge badge-cleared">${item.status}</span></td>
+                <td class="amount-col">${item.amount}</td>
+            </tr>
+        `).join('');
+
+        tbody.innerHTML = rows + futureRow;
+    </script>
+</body>
+</html>

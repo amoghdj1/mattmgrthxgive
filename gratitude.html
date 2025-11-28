@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcus | Important Disclosures</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-bg: #0E1925;
+            --page-bg: #F4F5F7;
+            --white: #FFFFFF;
+            --text-dark: #2a2a2a;
+            --text-sub: #595959;
+            --marcus-blue: #006FCF;
+            --border-color: #E6E6E6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--page-bg); color: var(--text-dark); }
+        
+        /* Header & Nav (Consistent) */
+        header { background-color: var(--navy-bg); color: white; padding: 0 40px; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; height: 70px; max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.5px; }
+        .logo span { font-weight: 300; font-size: 0.8rem; display: block; line-height: 0.8; opacity: 0.8; margin-top: 2px;}
+        .nav-links { display: flex; gap: 30px; font-size: 0.9rem; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: white; opacity: 0.8; transition: opacity 0.2s; }
+        .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; }
+
+        /* Main Content */
+        .container { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+        .disclosure-card { background: white; padding: 60px; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        
+        h1 { font-size: 1.8rem; margin-bottom: 30px; color: var(--navy-bg); border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        h2 { font-size: 1.1rem; margin: 25px 0 10px 0; color: var(--marcus-blue); }
+        p { line-height: 1.6; color: var(--text-sub); margin-bottom: 15px; font-size: 0.95rem; }
+        
+        .fine-print { background: #f9f9f9; padding: 20px; margin-top: 40px; border-left: 4px solid var(--marcus-blue); font-size: 0.85rem; }
+        
+        .action-area { margin-top: 40px; display: flex; align-items: center; gap: 15px; }
+        .btn-primary { background: var(--marcus-blue); color: white; border: none; padding: 15px 30px; border-radius: 4px; font-weight: 600; cursor: pointer; }
+        .btn-primary:hover { background: #005bb5; }
+
+        /* Confetti */
+        #confetti-canvas { position: fixed; top: 0; left: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-nav">
+            <div class="logo">Marcus:<span>by Goldman Sachs</span></div>
+            <div class="nav-links">
+                <a href="gratitude.html" class="active">Gratitude</a>
+                <a href="memories.html">Memories</a>
+                <a href="future_plans.html">Future Plans</a>
+                <a href="resources.html">Resources</a>
+            </div>
+            <div style="font-size: 0.9rem;">My Account</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="disclosure-card">
+            <h1>Statement of Gratitude (Form Q4-2025)</h1>
+            
+            <p><strong>Effective Date:</strong> November 28, 2025</p>
+            <p><strong>To:</strong> Matthew Parmett, VP Product Management</p>
+            
+            <h2>1. Core Acknowledgement</h2>
+            <p>The undersigned (Analyst) hereby acknowledges the receipt of substantial mentorship, guidance, and opportunity provided by the Recipient (Matthew Parmett) during the fiscal year 2025.</p>
+            <p>This disclosure serves to formalize appreciation for the seamless onboarding process, the trust placed in the Analyst regarding the Q4 Roadmap, and the general supportive atmosphere fostered within the team.</p>
+
+            <h2>2. Forward-Looking Statements</h2>
+            <p>While past performance (e.g., successful coffee chats) is not indicative of future results, current trends suggest a high trajectory of continued learning and product delivery. The Analyst is "Long" on this team.</p>
+
+            <div class="fine-print">
+                <strong>DISCLAIMER:</strong> This message contains high levels of appreciation. The value of this gratitude is compounded daily by positive interactions. No turkeys were harmed in the coding of this website.
+            </div>
+
+            <div class="action-area">
+                <input type="checkbox" id="agree" onclick="enableBtn()">
+                <label for="agree">I have read and accepted the gratitude.</label>
+            </div>
+            <button class="btn-primary" id="btn-submit" disabled onclick="celebrate()">Acknowledge & Accept</button>
+        </div>
+    </div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <script>
+        function enableBtn() {
+            document.getElementById('btn-submit').disabled = !document.getElementById('agree').checked;
+        }
+
+        function celebrate() {
+            const btn = document.getElementById('btn-submit');
+            btn.textContent = "Accepted!";
+            btn.style.background = "#00875A"; // Green
+            
+            // Audio
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'triangle';
+            osc.frequency.value = 523.25;
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.5);
+
+            // Confetti
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            let particles = [];
+            for(let i=0; i<100; i++) {
+                particles.push({
+                    x: canvas.width/2, y: canvas.height/2,
+                    vx: (Math.random()-0.5)*20, vy: (Math.random()-0.5)*20,
+                    color: ['#006FCF', '#C2A376', '#00875A'][Math.floor(Math.random()*3)]
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.5; // gravity
+                    ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 8, 8);
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>

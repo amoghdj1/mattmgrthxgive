@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcus | Strategic Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-bg: #0E1925;
+            --page-bg: #F4F5F7;
+            --white: #FFFFFF;
+            --text-dark: #2a2a2a;
+            --text-sub: #595959;
+            --marcus-blue: #006FCF;
+            --marcus-green: #00875A;
+            --border-color: #E6E6E6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--page-bg); color: var(--text-dark); overflow-x: hidden; }
+
+        /* --- HEADER --- */
+        header { background-color: var(--navy-bg); color: white; padding: 0 40px; position: relative; z-index: 10; }
+        .top-nav { display: flex; justify-content: space-between; align-items: center; height: 70px; max-width: 1400px; margin: 0 auto; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .logo { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.5px; }
+        .logo span { font-weight: 300; font-size: 0.8rem; display: block; line-height: 0.8; opacity: 0.8; margin-top: 2px;}
+        .nav-links { display: flex; gap: 30px; font-size: 0.9rem; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: white; opacity: 0.8; transition: opacity 0.2s; }
+        .nav-links a:hover, .nav-links a.active { opacity: 1; text-decoration: underline; }
+
+        /* --- TICKER TAPE --- */
+        .ticker-wrap {
+            width: 100%;
+            background-color: #081018; /* Darker navy */
+            overflow: hidden;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .ticker { display: flex; white-space: nowrap; animation: ticker 20s linear infinite; }
+        .ticker-item {
+            color: white; padding: 0 2rem; font-size: 0.85rem; font-weight: 600; font-family: monospace; display: flex; align-items: center; gap: 8px;
+        }
+        .up { color: var(--marcus-green); }
+        
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* --- MAIN CONTAINER --- */
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+        /* --- CARDS --- */
+        .card { background: white; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); padding: 24px; margin-bottom: 24px; }
+        .card h2 { font-size: 1.1rem; margin-bottom: 20px; font-weight: 600; color: var(--navy-bg); display: flex; justify-content: space-between; align-items: center;}
+        .card h2 span { font-size: 0.8rem; font-weight: 400; color: var(--text-sub); background: #eee; padding: 4px 8px; border-radius: 4px; }
+
+        /* --- CHART SECTION --- */
+        .chart-container { position: relative; height: 300px; width: 100%; cursor: crosshair; }
+        #careerChart { width: 100%; height: 100%; }
+        .chart-tooltip {
+            position: absolute;
+            background: rgba(14, 25, 37, 0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.1s;
+            transform: translate(-50%, -120%);
+        }
+
+        /* --- ROADMAP TIMELINE --- */
+        .roadmap { display: flex; justify-content: space-between; position: relative; margin-top: 10px; }
+        .roadmap::before {
+            content: ''; position: absolute; top: 14px; left: 0; right: 0; height: 2px; background: #eee; z-index: 0;
+        }
+        .milestone { position: relative; z-index: 1; text-align: center; width: 22%; opacity: 0; animation: fadeUp 0.5s forwards; }
+        .dot {
+            width: 30px; height: 30px; background: white; border: 2px solid var(--marcus-blue); border-radius: 50%; margin: 0 auto 10px auto;
+            display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: var(--marcus-blue);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .milestone:hover .dot { background-color: var(--marcus-blue); color: white; transform: scale(1.1); }
+        .m-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; color: var(--navy-bg); }
+        .m-desc { font-size: 0.8rem; color: var(--text-sub); line-height: 1.4; }
+
+        /* --- ASSET ALLOCATION (DONUT) --- */
+        .donut-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+        .donut-center {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        .donut-center .val { font-size: 1.5rem; font-weight: 700; color: var(--navy-bg); }
+        .donut-center .label { font-size: 0.7rem; color: var(--text-sub); text-transform: uppercase; }
+        
+        .legend { margin-top: 20px; }
+        .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; margin-bottom: 8px; border-bottom: 1px solid #f5f5f5; padding-bottom: 5px; }
+        .l-label { display: flex; align-items: center; gap: 8px; }
+        .dot-color { width: 10px; height: 10px; border-radius: 50%; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .roadmap { flex-direction: column; gap: 20px; }
+            .roadmap::before { width: 2px; height: 100%; left: 14px; top: 0; }
+            .milestone { width: 100%; text-align: left; display: flex; gap: 15px; }
+            .dot { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="top-nav">
+            <div class="logo">Marcus:<span>by Goldman Sachs</span></div>
+            <div class="nav-links">
+                <a href="gratitude.html">Gratitude</a>
+                <a href="memories.html">Memories</a>
+                <a href="future_plans.html" class="active">Future Plans</a>
+                <a href="resources.html">Resources</a>
+            </div>
+            <div>My Account</div>
+        </div>
+    </header>
+
+    <!-- TICKER TAPE -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item">$SKILS <span class="up">▲ 12.4%</span></div>
+            <div class="ticker-item">$TRUST <span class="up">▲ 8.1%</span></div>
+            <div class="ticker-item">$DELIVERY <span class="up">▲ 24.5%</span></div>
+            <div class="ticker-item">$MENTORSHIP <span class="up">▲ 15.2%</span></div>
+            <div class="ticker-item">$CULTURE <span class="up">▲ 5.0%</span></div>
+            <!-- Duplicate for loop -->
+            <div class="ticker-item">$SKILS <span class="up">▲ 12.4%</span></div>
+            <div class="ticker-item">$TRUST <span class="up">▲ 8.1%</span></div>
+            <div class="ticker-item">$DELIVERY <span class="up">▲ 24.5%</span></div>
+            <div class="ticker-item">$MENTORSHIP <span class="up">▲ 15.2%</span></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- LEFT COLUMN -->
+        <div class="main-col">
+            <!-- Chart Card -->
+            <div class="card">
+                <h2>Career Equity Growth <span>YTD: +110%</span></h2>
+                <div class="chart-container" id="chartHoverArea">
+                    <canvas id="careerChart"></canvas>
+                    <div id="tooltip" class="chart-tooltip"></div>
+                </div>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button style="background: #E3FCEF; color: #00875A; border: none; padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">1D</button>
+                    <button style="background: transparent; color: #555; border: none; padding: 5px 10px; font-size: 0.8rem;">1M</button>
+                    <button style="background: transparent; color: #555; border: none; padding: 5px 10px; font-size: 0.8rem;">YTD</button>
+                    <button style="background: transparent; color: #555; border: none; padding: 5px 10px; font-size: 0.8rem;">ALL</button>
+                </div>
+            </div>
+
+            <!-- Roadmap Card -->
+            <div class="card">
+                <h2>2026 Product Roadmap <span>Strategic Outlook</span></h2>
+                <div class="roadmap">
+                    <div class="milestone delay-1">
+                        <div class="dot">Q1</div>
+                        <div>
+                            <div class="m-title">Ownership</div>
+                            <div class="m-desc">Take full ownership of [Specific Project] vertical, reducing VP oversight time.</div>
+                        </div>
+                    </div>
+                    <div class="milestone delay-2">
+                        <div class="dot">Q2</div>
+                        <div>
+                            <div class="m-title">Optimization</div>
+                            <div class="m-desc">Streamline JIRA workflows and improve dev team velocity metrics.</div>
+                        </div>
+                    </div>
+                    <div class="milestone delay-3">
+                        <div class="dot">Q3</div>
+                        <div>
+                            <div class="m-title">Mentorship</div>
+                            <div class="m-desc">Begin mentoring incoming analysts/interns, paying forward the guidance.</div>
+                        </div>
+                    </div>
+                    <div class="milestone delay-4">
+                        <div class="dot">Q4</div>
+                        <div>
+                            <div class="m-title">Promotion</div>
+                            <div class="m-desc">Target Associate level impact through consistent high-value delivery.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="side-col">
+            <!-- Asset Allocation -->
+            <div class="card">
+                <h2>Effort Allocation <span>Projected</span></h2>
+                <div class="donut-wrap">
+                    <svg width="200" height="200" viewBox="0 0 42 42">
+                        <!-- Background Circle -->
+                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#eee" stroke-width="5"></circle>
+                        <!-- Segment 1: Execution (Blue) 40% -->
+                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#006FCF" stroke-width="5" 
+                                stroke-dasharray="40 60" stroke-dashoffset="25"></circle>
+                        <!-- Segment 2: Strategy (Green) 30% -->
+                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#00875A" stroke-width="5" 
+                                stroke-dasharray="30 70" stroke-dashoffset="85"></circle>
+                        <!-- Segment 3: Learning (Gold) 30% -->
+                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#C2A376" stroke-width="5" 
+                                stroke-dasharray="30 70" stroke-dashoffset="55"></circle>
+                    </svg>
+                    <div class="donut-center">
+                        <div class="val">100%</div>
+                        <div class="label">Focused</div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="l-label"><div class="dot-color" style="background: #006FCF"></div> Execution & Delivery</div>
+                        <strong>40%</strong>
+                    </div>
+                    <div class="legend-item">
+                        <div class="l-label"><div class="dot-color" style="background: #00875A"></div> Strategic Planning</div>
+                        <strong>30%</strong>
+                    </div>
+                    <div class="legend-item">
+                        <div class="l-label"><div class="dot-color" style="background: #C2A376"></div> Skill Upskilling</div>
+                        <strong>30%</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestion Box -->
+            <div class="card" style="background: linear-gradient(135deg, #0E1925, #1c2e42); color: white;">
+                <h2 style="color: white; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">Manager Feedback</h2>
+                <p style="font-size: 0.9rem; line-height: 1.5; color: #ccc; margin-bottom: 15px;">
+                    "Always open to feedback. Click below to schedule the next 1:1 sync to align on these goals."
+                </p>
+                <button style="width: 100%; padding: 10px; background: white; color: var(--navy-bg); border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">Schedule Sync</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* --- INTERACTIVE CHART LOGIC --- */
+        const canvas = document.getElementById('careerChart');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('chartHoverArea');
+        const tooltip = document.getElementById('tooltip');
+
+        let width, height;
+        
+        // Data Points (Simulating growth curve)
+        const dataPoints = [];
+        const numPoints = 50;
+        for(let i=0; i<numPoints; i++) {
+            // Exponential-ish growth with some noise
+            let progress = i / numPoints;
+            let val = Math.pow(progress + 0.2, 2) * 80 + (Math.random() * 5);
+            dataPoints.push(val);
+        }
+
+        function resize() {
+            width = canvas.width = container.offsetWidth;
+            height = canvas.height = container.offsetHeight;
+            draw(null);
+        }
+
+        function draw(hoverX) {
+            ctx.clearRect(0, 0, width, height);
+
+            // Draw Grid
+            ctx.beginPath();
+            ctx.strokeStyle = '#f0f0f0';
+            ctx.lineWidth = 1;
+            for(let i=1; i<5; i++) {
+                let y = (height/5) * i;
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+            }
+            ctx.stroke();
+
+            // Draw Line
+            ctx.beginPath();
+            const xStep = width / (numPoints - 1);
+            
+            ctx.moveTo(0, height - (dataPoints[0]/120)*height); // Normalize roughly
+            
+            for(let i=1; i<numPoints; i++) {
+                let x = i * xStep;
+                let y = height - (dataPoints[i]/120)*height;
+                ctx.lineTo(x, y);
+            }
+            
+            ctx.strokeStyle = '#00875A';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Gradient Fill
+            ctx.lineTo(width, height);
+            ctx.lineTo(0, height);
+            ctx.fillStyle = createGradient();
+            ctx.fill();
+
+            // Draw Interactive Elements
+            if(hoverX !== null) {
+                // Find closest point
+                let index = Math.round(hoverX / xStep);
+                if(index < 0) index = 0;
+                if(index >= numPoints) index = numPoints - 1;
+
+                let x = index * xStep;
+                let y = height - (dataPoints[index]/120)*height;
+
+                // Vertical Line
+                ctx.beginPath();
+                ctx.strokeStyle = '#ccc';
+                ctx.setLineDash([5, 5]);
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Dot
+                ctx.beginPath();
+                ctx.fillStyle = '#00875A';
+                ctx.arc(x, y, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Tooltip
+                tooltip.style.opacity = 1;
+                tooltip.style.left = x + 'px';
+                tooltip.style.top = y + 'px';
+                tooltip.innerHTML = `<strong>Value: ${Math.floor(dataPoints[index])} pts</strong><br>Trajectory: Bullish`;
+            } else {
+                tooltip.style.opacity = 0;
+            }
+        }
+
+        function createGradient() {
+            const grad = ctx.createLinearGradient(0, 0, 0, height);
+            grad.addColorStop(0, 'rgba(0, 135, 90, 0.2)');
+            grad.addColorStop(1, 'rgba(0, 135, 90, 0)');
+            return grad;
+        }
+
+        // Event Listeners
+        window.addEventListener('resize', resize);
+        
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            draw(x);
+        });
+
+        container.addEventListener('mouseleave', () => {
+            draw(null);
+        });
+
+        // Init
+        resize();
+    </script>
+</body>
+</html>
